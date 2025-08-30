@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Niña Más Hermosa</title>
+    <style>
+        /* Estilo de la página */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #fceaff, #ffb6c1);
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 50px;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: #ff80aa;
+            width: 100%;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            border-radius: 0 0 50% 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            animation: headerAnimation 2s ease-out;
+        }
+
+        @keyframes headerAnimation {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Menú de navegación */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #ffb6c1;
+            padding: 15px 0;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        nav a {
+            color: #fff;
+            font-size: 20px;
+            margin: 0 20px;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 25px;
+            background-color: #ff69b4;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #ff2b8a;
+        }
+
+        /* Secciones de la página */
+        .section {
+            width: 80%;
+            margin: 30px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section h2 {
+            font-size: 35px;
+            color: #ff2b8a;
+            font-family: 'Comic Sans MS', sans-serif;
+            text-align: center;
+            animation: textAnimation 1.5s ease-out;
+        }
+
+        @keyframes textAnimation {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .section p {
+            font-size: 18px;
+            color: #333;
+            margin-top: 20px;
+            line-height: 1.8;
+            text-align: justify;
+            text-align-last: center;
+        }
+
+        /* Estilo para el contador */
+        .counter {
+            font-size: 40px;
+            color: #ff2b8a;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            display: inline-block;
+            padding: 20px 30px;
+            background-color: #ff69b4;
+            border-radius: 50px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, transform 0.3s;
+            animation: counterAnimation 2s ease-out;
+        }
+
+        .counter:hover {
+            background-color: #ff2b8a;
+            transform: scale(1.1);
+        }
+
+        @keyframes counterAnimation {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Estilos de los corazones flotantes */
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px;
+            color: #ff2b8a;
+            opacity: 0;
+            animation: growHeart 5s forwards;
+            pointer-events: none;
+            display: none; /* Inicialmente oculto */
+        }
+
+        @keyframes growHeart {
+            0% { opacity: 0; transform: scale(1); }
+            100% { opacity: 1; transform: scale(10); }
+        }
+
+        /* Animación de corazones pequeños */
+        @keyframes heartsAnimation {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .heartSmall {
+            position: absolute;
+            font-size: 25px;
+            animation: heartsAnimation 3s ease-in-out infinite;
+            color: #ff2b8a;
+            pointer-events: none;
+        }
+
+        /* Contenedor del mensaje */
+        .message-container {
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #ff2b8a;
+            font-size: 20px;
+            width: 80%;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Corazones en el fondo */
+        .background-heart {
+            position: absolute;
+            font-size: 40px;
+            color: #ff2b8a;
+            animation: backgroundHearts 2s infinite alternate;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes backgroundHearts {
+            0% { opacity: 0.5; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(-20px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        La Niña Más Hermosa
+    </header>
+
+    <!-- Menú -->
+    <nav>
+        <a href="#ojos">Tus Ojos</a>
+        <a href="#voz">Tu Voz</a>
+        <a href="#valor">Por Qué Eres Tan Valiosa</a>
+    </nav>
+
+    <!-- Sección de los ojos -->
+    <div class="section" id="ojos">
+        <h2>Esos Ojos Hermosos</h2>
+        <p>
+            Tus ojos son como dos estrellas brillantes, llenos de ternura y magia. Cuando los miro, siento que el mundo se detiene. 
+            Son dos destellos de belleza que reflejan lo que eres, tan pura y radiante.
+        </p>
+    </div>
+
+    <!-- Sección de la voz -->
+    <div class="section" id="voz">
+        <h2>Tu Voz Encantadora</h2>
+        <p>
+            Tu voz es música para mis oídos. Cada palabra que dices, cada risa, me hace sentir en paz. 
+            Tu voz es tan suave y cálida que me envuelve, haciéndome sentir que todo está bien.
+        </p>
+    </div>
+
+    <!-- Sección de "Por qué eres tan valiosa para mí" -->
+    <div class="section" id="valor">
+        <h2>Por Qué Eres Tan Valiosa Para Mí</h2>
+        <p>
+            Eres la persona que ilumina mi vida, con tu amor, tu bondad y tu luz. 
+            Tienes la capacidad de hacerme sentir especial cada día con solo existir. 
+            Valoro profundamente todo lo que eres, desde lo más pequeño hasta lo más grande. 
+            Tu corazón es más grande que el universo, y me siento afortunado de ser testigo de tu dulzura. 
+            No importa lo que pase, siempre te veré como una joya única, y nunca dejaré de agradecer la suerte de haberte conocido.
+        </p>
+    </div>
+
+    <!-- Mensaje personal -->
+    <div class="message-container">
+        <p>
+            No sé cómo escribir esto que siento, pero no puedo dejar de pensar en ti. Eres tan especial, tan única, 
+            y quiero que sepas lo valiosa que eres para mí. Lo que siento por ti no tiene palabras, pero lo intento aquí. 
+            Te amo, te aprecio, te valoro más que a nadie. Tu corazón vale oro, y para mí 
+            siempre vas a ser la princesa más bella. No importa lo que pase, siempre te veré como una joya única, y nunca 
+            dejaré de agradecer la suerte de haberte conocido.
+        </p>
+    </div>
+
+    <!-- Contador -->
+    <div class="counter" id="counter" onclick="startCounter()">Te Amo Más Cada Día</div>
+
+    <!-- Corazón gigante (inicialmente oculto) -->
+    <div class="heart" id="heart">&#10084;&#65039;</div>
+
+    <!-- Corazones en el fondo -->
+    <div class="background-heart" style="top: 20%; left: 10%;">❤️</div>
+    <div class="background-heart" style="top: 50%; left: 30%;">❤️</div>
+    <div class="background-heart" style="top: 70%; left: 60%;">❤️</div>
+    <div class="background-heart" style="top: 80%; left: 80%;">❤️</div>
+
+    <script>
+        let counter = document.getElementById("counter");
+        let count = 0;
+        let heart = document.getElementById("heart");
+
+        function startCounter() {
+            if (count < 100) {
+                let interval = setInterval(function() {
+                    if(count < 100) {
+                        count++;
+                        counter.textContent = `Te Amo Más Cada Día: ${count}`;
+                    } else {
+                        clearInterval(interval);
+                        heart.style.display = "block";  // Aparece el corazón gigante
+                        heart.style.opacity = 1;
+                        spawnHearts();
+                    }
+                }, 50);
+            }
+        }
+
+        // Función para llenar la pantalla de corazones pequeños
+        function spawnHearts() {
+            for (let i = 0; i < 200; i++) {
+                let heartSmall = document.createElement('div');
+                heartSmall.classList.add('heartSmall');
+                heartSmall.innerHTML = '❤️';
+                heartSmall.style.left = `${Math.random() * 100}vw`;
+                heartSmall.style.top = `${Math.random() * 100}vh`;
+                document.body.appendChild(heartSmall);
+
+                setTimeout(() => {
+                    heartSmall.remove();
+                }, 3000);
+            }
+        }
+    </script>
+
+</body>
+</html>
